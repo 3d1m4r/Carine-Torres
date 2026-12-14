@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Oficial Carine Torres */
+  --color-wine: #480C0C;
+  --color-wine-hover: #5E1414;
+  --color-wine-deep: #2F0606;
+  --color-offwhite: #F4EEEC;
+  --color-offwhite-soft: #EDE4E1;
+  --color-offwhite-light: #FAF7F6;
+  --color-rose: #C79D99;
+  --color-rose-soft: rgba(199, 157, 153, 0.24);
+  --color-taupe: #7C504D;
+  --color-taupe-light: #9A726F;
+  --color-border: rgba(124, 80, 77, 0.18);
+  --color-border-strong: rgba(72, 12, 12, 0.22);
+
+  /* Tipografia */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Ritmo e Transições */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-offwhite);
+    color: var(--color-wine);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-offwhite);
+    color: var(--color-wine);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-wine);
+    color: var(--color-offwhite);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
+}
+
+/* Editorial link underline transition */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after,
+.editorial-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Image reveal & hover zoom */
+.portfolio-media-frame {
+  overflow: hidden;
+  background-color: var(--color-offwhite-soft);
+}
+
+.portfolio-media-img {
+  transition: transform 0.75s var(--ease-editorial);
+  will-change: transform;
+}
+
+.portfolio-item:hover .portfolio-media-img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .editorial-link::after,
+  .portfolio-media-img {
+    transition: none;
+  }
+
+  .portfolio-item:hover .portfolio-media-img {
+    transform: none;
+  }
+}
